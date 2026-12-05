@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@source "../";
+@source "../../demo";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  color: #1c1917;
+}
+
+/* Comfortable touch targets on tablets */
+button,
+select,
+input {
+  touch-action: manipulation;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgb(204 251 241 / 0.55), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, rgb(236 253 245 / 0.8), transparent 60%),
+    #f6f7f5;
+  background-attachment: fixed;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+html.dark body {
+  background: #0c1412;
+  color: #e7e5e4;
+}
+
+.shiny-text {
+  background: linear-gradient(110deg, currentColor 35%, rgb(255 255 255 / 0.95) 50%, currentColor 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 2.6s linear infinite;
+}
+@keyframes shine {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+.ready-glow {
+  animation: ready-glow 2.4s ease-in-out infinite;
+}
+@keyframes ready-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(16 185 129 / 0.35), 0 8px 24px -12px rgb(16 185 129 / 0.5); }
+  50% { box-shadow: 0 0 0 6px rgb(16 185 129 / 0), 0 8px 28px -10px rgb(16 185 129 / 0.6); }
+}
+
+.gradient-title {
+  background: linear-gradient(90deg, #0f766e, #059669 50%, #0891b2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text, .ready-glow { animation: none; }
+}
+html.dark .gradient-title {
+  background: linear-gradient(90deg, #5eead4, #6ee7b7 50%, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
